@@ -29,6 +29,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 import survivalblock.atmosphere.registrar.Registrant;
 import survivalblock.atmosphere.registrar.annotation.ConstructBlock;
@@ -39,8 +40,26 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import java.util.Locale;
 import java.util.function.Function;
+import java.util.function.UnaryOperator;
 
 public interface IBlockRegistrant extends IRegistrant<Block> {
+    @ApiStatus.Experimental
+    @SuppressWarnings("UnusedReturnValue")
+    default <S extends BlockBehaviour.Properties> IBlockRegistrant modifyDefaultSettings(UnaryOperator<S> defaultSettingsModifier) {
+        UnaryOperator<S> original = this.getDefaultSettings();
+        this.<S>setDefaultSettings(settings -> defaultSettingsModifier.apply(original.apply(settings)));
+        return this;
+    }
+
+    @ApiStatus.Experimental
+    @SuppressWarnings("UnusedReturnValue")
+    default <S extends BlockBehaviour.Properties> IBlockRegistrant setDefaultSettings(UnaryOperator<S> defaultSettingsModifier) {
+        return this;
+    }
+
+    @ApiStatus.Experimental
+    <S extends BlockBehaviour.Properties> UnaryOperator<S> getDefaultSettings();
+
     //? if >=26.2
     @Deprecated(since = "Minecraft 26.2")
     default <T extends Block, S extends BlockBehaviour.Properties> T register(String name, Function<S, T> blockFunction, S settings) {
@@ -54,7 +73,7 @@ public interface IBlockRegistrant extends IRegistrant<Block> {
     //?}
 
     default <T extends Block, S extends BlockBehaviour.Properties> T register(ResourceKey<Block> key, Function<S, T> blockFunction, S settings) {
-        T block = blockFunction.apply(/*? >=1.21.2 {*/(S)/*?}*/ settings /*? >=1.21.2 {*/.setId(key) /*?}*/);
+        T block = blockFunction.apply((S) this.getDefaultSettings().apply(settings) /*? >=1.21.2 {*/.setId(key) /*?}*/);
         return this.register(key, block);
     }
 

@@ -28,6 +28,8 @@ import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.levelgen.structure.pools.SinglePoolElement;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
+//? if >=26.4
+import net.minecraft.world.level.levelgen.structure.templatesystem.CornerConstraint;
 import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorList;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
@@ -44,6 +46,8 @@ public interface SinglePoolElementAccessor {
             final Holder<StructureProcessorList> processors,
             final StructureTemplatePool.Projection projection,
             final Optional<LiquidSettings> overrideLiquidSettings
+            //? if >=26.4
+            , final Optional<CornerConstraint> cornerConstraint
     ) {
         throw new UnsupportedOperationException();
     }

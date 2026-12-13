@@ -57,6 +57,8 @@ public interface TestStructures {
                                     creator.emptyProcessor(),
                                     StructureTemplatePool.Projection.RIGID,
                                     Optional.empty()
+                                    //? if >=26.4
+                                    , Optional.empty()
                             ),
                             1
                     ))

@@ -27,16 +27,18 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import org.jspecify.annotations.Nullable;
 import survivalblock.atmosphere.registrar.shared.IBlockRegistrant;
-import survivalblock.atmosphere.registrar.shared.IItemRegistrant;
 
 import java.util.function.Function;
+import java.util.function.UnaryOperator;
 
 @SuppressWarnings("unused")
 public class BlockRegistrant extends Registrant<Block> implements IBlockRegistrant {
     @Nullable
     protected ItemRegistrant itemRegistrant;
+    protected UnaryOperator<? extends BlockBehaviour.Properties> defaultSettingsModifier = settings -> settings;
 
     protected BlockRegistrant(String modId, Registry<Block> registry) {
         super(modId, registry);
@@ -66,5 +68,22 @@ public class BlockRegistrant extends Registrant<Block> implements IBlockRegistra
             this.itemRegistrant = new ItemRegistrant(this::id);
         }
         return this.itemRegistrant;
+    }
+
+    @Override
+    public <S extends BlockBehaviour.Properties> BlockRegistrant modifyDefaultSettings(UnaryOperator<S> defaultSettingsModifier) {
+        IBlockRegistrant.super.modifyDefaultSettings(defaultSettingsModifier);
+        return this;
+    }
+
+    @Override
+    public <S extends BlockBehaviour.Properties> BlockRegistrant setDefaultSettings(UnaryOperator<S> defaultSettingsModifier) {
+        this.defaultSettingsModifier = defaultSettingsModifier;
+        return this;
+    }
+
+    @Override
+    public <S extends BlockBehaviour.Properties> UnaryOperator<S> getDefaultSettings() {
+        return (UnaryOperator<S>) this.defaultSettingsModifier;
     }
 }

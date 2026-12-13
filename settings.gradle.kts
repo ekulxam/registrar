@@ -14,7 +14,7 @@ plugins {
 }
 
 rootProject.name = "registrar"
-loomx.loomVersion = "1.16-SNAPSHOT"
+loomx.loomVersion = "1.19-SNAPSHOT"
 
 stonecutter {
     kotlinController = true
@@ -31,6 +31,7 @@ stonecutter {
         match("1.21.11", "fabric")
         match("26.1", "fabric")
         match("26.2", "fabric")
+        match("26.4", "fabric")
         vcsVersion = "26.2-fabric"
     }
 }
