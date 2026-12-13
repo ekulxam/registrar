@@ -31,6 +31,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 import survivalblock.atmosphere.registrar.Registrant;
 import survivalblock.atmosphere.registrar.annotation.ConstructItem;
@@ -39,8 +40,26 @@ import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.util.Map;
 import java.util.function.Function;
+import java.util.function.UnaryOperator;
 
 public interface IItemRegistrant extends IRegistrant<Item> {
+    @ApiStatus.Experimental
+    @SuppressWarnings("UnusedReturnValue")
+    default <S extends Item.Properties> IItemRegistrant modifyDefaultSettings(UnaryOperator<S> defaultSettingsModifier) {
+        UnaryOperator<S> original = this.getDefaultSettings();
+        this.<S>setDefaultSettings(settings -> defaultSettingsModifier.apply(original.apply(settings)));
+        return this;
+    }
+
+    @ApiStatus.Experimental
+    @SuppressWarnings("UnusedReturnValue")
+    default <S extends Item.Properties> IItemRegistrant setDefaultSettings(UnaryOperator<S> defaultSettingsModifier) {
+        return this;
+    }
+
+    @ApiStatus.Experimental
+    <S extends Item.Properties> UnaryOperator<S> getDefaultSettings();
+
     @Override
     default <U extends Item> U register(String name, U obj) {
         return IRegistrant.super.register(name, obj);
@@ -58,7 +77,7 @@ public interface IItemRegistrant extends IRegistrant<Item> {
     }
 
     default <T extends Item, S extends Item.Properties> T register(ResourceKey<Item> key, Function<S, T> itemFunction, S settings) {
-        T item = itemFunction.apply(/*? >=1.21.2 {*/(S)/*?}*/ settings /*? >=1.21.2 {*/.setId(key) /*?}*/);
+        T item = itemFunction.apply(/*? >=1.21.2 {*/(S)/*?}*/ this.getDefaultSettings().apply(settings) /*? >=1.21.2 {*/.setId(key) /*?}*/);
         return this.register(key, item);
     }
 

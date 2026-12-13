@@ -30,9 +30,12 @@ import net.minecraft.world.item.Item;
 import survivalblock.atmosphere.registrar.shared.IItemRegistrant;
 
 import java.util.function.Function;
+import java.util.function.UnaryOperator;
 
 @SuppressWarnings("unused")
 public class ItemRegistrant extends Registrant<Item> implements IItemRegistrant {
+    protected UnaryOperator<? extends Item.Properties> defaultSettingsModifier = settings -> settings;
+
     protected ItemRegistrant(String modId, Registry<Item> registry) {
         super(modId, registry);
     }
@@ -47,5 +50,22 @@ public class ItemRegistrant extends Registrant<Item> implements IItemRegistrant 
 
     public ItemRegistrant(Function<String, Identifier> idFunction) {
         this(idFunction, BuiltInRegistries.ITEM);
+    }
+
+    @Override
+    public <S extends Item.Properties> ItemRegistrant modifyDefaultSettings(UnaryOperator<S> defaultSettingsModifier) {
+        IItemRegistrant.super.modifyDefaultSettings(defaultSettingsModifier);
+        return this;
+    }
+
+    @Override
+    public <S extends Item.Properties> ItemRegistrant setDefaultSettings(UnaryOperator<S> defaultSettingsModifier) {
+        this.defaultSettingsModifier = defaultSettingsModifier;
+        return this;
+    }
+
+    @Override
+    public <S extends Item.Properties> UnaryOperator<S> getDefaultSettings() {
+        return (UnaryOperator<S>) this.defaultSettingsModifier;
     }
 }
