@@ -77,7 +77,7 @@ public interface IItemRegistrant extends IRegistrant<Item> {
     }
 
     default <T extends Item, S extends Item.Properties> T register(ResourceKey<Item> key, Function<S, T> itemFunction, S settings) {
-        T item = itemFunction.apply(/*? >=1.21.2 {*/(S)/*?}*/ this.getDefaultSettings().apply(settings) /*? >=1.21.2 {*/.setId(key) /*?}*/);
+        T item = itemFunction.apply((S) this.getDefaultSettings().apply(settings) /*? >=1.21.2 {*/.setId(key) /*?}*/);
         return this.register(key, item);
     }
 
