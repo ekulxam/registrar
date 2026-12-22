@@ -27,12 +27,11 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.effect.MobEffect;
-import survivalblock.atmosphere.registrar.shared.IReferenceRegistrant;
 
 import java.util.function.Function;
 
 @SuppressWarnings("unused")
-public class StatusEffectRegistrant extends Registrant<MobEffect> implements IReferenceRegistrant<MobEffect> {
+public class StatusEffectRegistrant extends ReferenceRegistrant<MobEffect> {
     protected StatusEffectRegistrant(String modId, Registry<MobEffect> registry) {
         super(modId, registry);
     }

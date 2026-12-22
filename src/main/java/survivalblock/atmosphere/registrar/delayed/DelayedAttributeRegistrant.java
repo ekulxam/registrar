@@ -27,12 +27,11 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.ai.attributes.Attribute;
-import survivalblock.atmosphere.registrar.shared.IReferenceRegistrant;
 
 import java.util.function.Function;
 
 @SuppressWarnings("unused")
-public class DelayedAttributeRegistrant extends DelayedRegistrant<Attribute> implements IReferenceRegistrant<Attribute> {
+public class DelayedAttributeRegistrant extends DelayedReferenceRegistrant<Attribute> {
     protected DelayedAttributeRegistrant(String modId, Registry<Attribute> registry) {
         super(modId, registry);
     }

@@ -27,12 +27,11 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.effect.MobEffect;
-import survivalblock.atmosphere.registrar.shared.IReferenceRegistrant;
 
 import java.util.function.Function;
 
 @SuppressWarnings("unused")
-public class DelayedStatusEffectRegistrant extends DelayedRegistrant<MobEffect> implements IReferenceRegistrant<MobEffect> {
+public class DelayedStatusEffectRegistrant extends DelayedReferenceRegistrant<MobEffect> {
     protected DelayedStatusEffectRegistrant(String modId, Registry<MobEffect> registry) {
         super(modId, registry);
     }

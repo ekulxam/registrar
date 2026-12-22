@@ -32,7 +32,7 @@ import survivalblock.atmosphere.registrar.shared.ISoundEventRegistrant;
 import java.util.function.Function;
 
 @SuppressWarnings("unused")
-public class DelayedSoundEventRegistrant extends DelayedRegistrant<SoundEvent> implements ISoundEventRegistrant {
+public class DelayedSoundEventRegistrant extends DelayedReferenceRegistrant<SoundEvent> implements ISoundEventRegistrant {
     protected DelayedSoundEventRegistrant(String modId, Registry<SoundEvent> registry) {
         super(modId, registry);
     }

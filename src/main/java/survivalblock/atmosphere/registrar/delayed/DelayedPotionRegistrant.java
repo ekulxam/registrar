@@ -27,12 +27,11 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.alchemy.Potion;
-import survivalblock.atmosphere.registrar.shared.IReferenceRegistrant;
 
 import java.util.function.Function;
 
 @SuppressWarnings("unused")
-public class DelayedPotionRegistrant extends DelayedRegistrant<Potion> implements IReferenceRegistrant<Potion> {
+public class DelayedPotionRegistrant extends DelayedReferenceRegistrant<Potion> {
     protected DelayedPotionRegistrant(String modId, Registry<Potion> registry) {
         super(modId, registry);
     }

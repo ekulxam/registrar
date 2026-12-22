@@ -23,17 +23,15 @@
  */
 package survivalblock.atmosphere.registrar;
 
-import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.ai.attributes.Attribute;
-import survivalblock.atmosphere.registrar.shared.IReferenceRegistrant;
 
 import java.util.function.Function;
 
 @SuppressWarnings("unused")
-public class AttributeRegistrant extends Registrant<Attribute> implements IReferenceRegistrant<Attribute> {
+public class AttributeRegistrant extends ReferenceRegistrant<Attribute> {
     protected AttributeRegistrant(String modId, Registry<Attribute> registry) {
         super(modId, registry);
     }
